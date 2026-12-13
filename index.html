@@ -377,8 +377,10 @@
     /* البرامج */
     .program { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
     .program-thumb { aspect-ratio: 16 / 9; position: relative; display: grid; place-items: center; overflow: hidden; }
-    .program-thumb .pat { position: absolute; inset: 0; color: rgba(255, 255, 255, .09); }
+    /* نجمة الشعار كبيرة في ركن صورة كل برنامج */
+    .program-thumb .pat { position: absolute; height: 125%; aspect-ratio: 1; inset-inline-end: -14%; top: -12%; color: #e8c47a; opacity: .3; transition: transform .6s var(--ease); }
     .program-thumb .pat svg { width: 100%; height: 100%; }
+    .program:hover .program-thumb .pat { transform: rotate(22.5deg); }
     .program-thumb .big { position: relative; font-family: "Reem Kufi", sans-serif; font-weight: 700; font-size: clamp(2.3rem, 5vw, 3rem); color: #f4ebd9; transition: transform .5s var(--ease); line-height: 1; }
     .program:hover .program-thumb .big { transform: scale(1.08); }
     .p1 { background: linear-gradient(135deg, #0a3d3d, #0e5c5c); }
@@ -621,6 +623,7 @@
   <!-- أيقونات مشتركة -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
+      <symbol id="star8o" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="1.1"><rect x="-33" y="-33" width="66" height="66"/><rect x="-33" y="-33" width="66" height="66" transform="rotate(45)"/><circle r="22"/></g></symbol>
       <symbol id="star8" viewBox="-50 -50 100 100"><g fill="currentColor"><rect x="-33" y="-33" width="66" height="66"/><rect x="-33" y="-33" width="66" height="66" transform="rotate(45)"/></g></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></symbol>
       <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></symbol>
@@ -831,7 +834,7 @@
         </div>
         <div class="grid grid-3">
           <article class="card program reveal">
-            <div class="program-thumb p1" aria-hidden="true"><div class="pat"><svg><rect width="100%" height="100%" fill="url(#geoPat)"/></svg></div><span class="big">أ ب ت</span></div>
+            <div class="program-thumb p1" aria-hidden="true"><div class="pat"><svg><use href="#star8o"/></svg></div><span class="big">أ ب ت</span></div>
             <div class="program-body">
               <div class="tags"><span class="tag" data-i18n="pr1t1">الأطفال 5–9 سنوات</span><span class="tag gold" data-i18n="lvBeg">مبتدئ</span></div>
               <h3 data-i18n="pr1h">التأسيس بالقاعدة النورانية</h3>
@@ -840,7 +843,7 @@
             </div>
           </article>
           <article class="card program reveal" style="--d:.08s">
-            <div class="program-thumb p2" aria-hidden="true"><div class="pat"><svg><rect width="100%" height="100%" fill="url(#geoPat)"/></svg></div><span class="big">عَمَّ</span></div>
+            <div class="program-thumb p2" aria-hidden="true"><div class="pat"><svg><use href="#star8o"/></svg></div><span class="big">عَمَّ</span></div>
             <div class="program-body">
               <div class="tags"><span class="tag" data-i18n="pr2t1">الأطفال والناشئة</span><span class="tag gold" data-i18n="lvAll">كل المستويات</span></div>
               <h3 data-i18n="pr2h">حفظ جزء عمّ وتبارك</h3>
@@ -849,7 +852,7 @@
             </div>
           </article>
           <article class="card program reveal" style="--d:.16s">
-            <div class="program-thumb p3" aria-hidden="true"><div class="pat"><svg><rect width="100%" height="100%" fill="url(#geoPat)"/></svg></div><span class="big">تجويد</span></div>
+            <div class="program-thumb p3" aria-hidden="true"><div class="pat"><svg><use href="#star8o"/></svg></div><span class="big">تجويد</span></div>
             <div class="program-body">
               <div class="tags"><span class="tag" data-i18n="pr3t1">الكبار</span><span class="tag gold" data-i18n="lvMid">متوسط</span></div>
               <h3 data-i18n="pr3h">تصحيح التلاوة للكبار</h3>
@@ -858,7 +861,7 @@
             </div>
           </article>
           <article class="card program reveal">
-            <div class="program-thumb p4" aria-hidden="true"><div class="pat"><svg><rect width="100%" height="100%" fill="url(#geoPat)"/></svg></div><span class="big">إتقان</span></div>
+            <div class="program-thumb p4" aria-hidden="true"><div class="pat"><svg><use href="#star8o"/></svg></div><span class="big">إتقان</span></div>
             <div class="program-body">
               <div class="tags"><span class="tag" data-i18n="pr4t1">الناشئة والكبار</span><span class="tag gold" data-i18n="lvAdv">متقدم</span></div>
               <h3 data-i18n="pr4h">الحفظ المتقدم والمراجعة</h3>
@@ -867,7 +870,7 @@
             </div>
           </article>
           <article class="card program reveal" style="--d:.08s">
-            <div class="program-thumb p5" aria-hidden="true"><div class="pat"><svg><rect width="100%" height="100%" fill="url(#geoPat)"/></svg></div><span class="big" style="font-family:'Fraunces',serif;font-style:italic">Arabic</span></div>
+            <div class="program-thumb p5" aria-hidden="true"><div class="pat"><svg><use href="#star8o"/></svg></div><span class="big" style="font-family:'Fraunces',serif;font-style:italic">Arabic</span></div>
             <div class="program-body">
               <div class="tags"><span class="tag" data-i18n="pr5t1">غير الناطقين بالعربية</span><span class="tag gold" data-i18n="lvBeg">مبتدئ</span></div>
               <h3 data-i18n="pr5h">العربية لغير الناطقين بها</h3>
@@ -876,7 +879,7 @@
             </div>
           </article>
           <article class="card program reveal" style="--d:.16s">
-            <div class="program-thumb p6" aria-hidden="true"><div class="pat"><svg><rect width="100%" height="100%" fill="url(#geoPat)"/></svg></div><span class="big">سيرة</span></div>
+            <div class="program-thumb p6" aria-hidden="true"><div class="pat"><svg><use href="#star8o"/></svg></div><span class="big">سيرة</span></div>
             <div class="program-body">
               <div class="tags"><span class="tag" data-i18n="pr6t1">الأطفال 7–12 سنة</span><span class="tag gold" data-i18n="lvAll">كل المستويات</span></div>
               <h3 data-i18n="pr6h">التربية الإسلامية للصغار</h3>
